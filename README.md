@@ -26,19 +26,3 @@ CaterPro is an online catering service management platform that connects custome
 - **AI:** Google Generative AI (Gemini)
 - **Others:** cors, dotenv, cookie-parser, uuid
 
-## npm Packages Used
-
-| Package | Purpose |
-|---------|---------|
-| `express` | Web framework |
-| `mongoose` | MongoDB ODM |
-| `cors` | Cross-origin resource sharing |
-| `dotenv` | Environment variables |
-| `bcryptjs` | Password hashing |
-| `jsonwebtoken` | JWT authentication |
-| `cookie-parser` | Cookie handling |
-| `stripe` | Payment gateway |
-| `@google/generative-ai` | Gemini AI integration |
-| `uuid` | Unique transaction IDs |
-| `nodemon` | Dev auto-restart (devDependency) |
-
