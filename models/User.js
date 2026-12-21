@@ -16,3 +16,5 @@ const userSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 module.exports = mongoose.model('User', userSchema);
+
+// User model - handles user authentication and profile data
