@@ -5,17 +5,36 @@ const router = express.Router();
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
+async function sendWithRetry(chat, message, maxRetries = 3) {
+  for (let i = 0; i < maxRetries; i++) {
+    try {
+      return await chat.sendMessage(message);
+    } catch (err) {
+      const isRetryable = err.message?.includes('503') || err.message?.includes('429');
+      if (isRetryable && i < maxRetries - 1) {
+        await new Promise(r => setTimeout(r, 2000 * (i + 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
 router.post('/chat', async (req, res) => {
   try {
     const { message, history = [] } = req.body;
     if (!message) return res.status(400).json({ message: 'Message required' });
 
     const packages = await Package.find({ isVisible: true })
-      .select('name description category pricePerPerson minGuests menuItems').limit(50);
+      .select('name description category pricePerPerson minGuests menuItems')
+      .limit(50);
 
     const packageContext = packages.map(p => ({
-      name: p.name, category: p.category, pricePerPerson: p.pricePerPerson,
-      minGuests: p.minGuests, description: p.description,
+      name: p.name,
+      category: p.category,
+      pricePerPerson: p.pricePerPerson,
+      minGuests: p.minGuests,
+      description: p.description,
       menuItems: p.menuItems.map(m => `${m.name} (${m.foodCategory})`)
     }));
 
@@ -29,17 +48,25 @@ Rules:
 Available packages (JSON):
 ${JSON.stringify(packageContext, null, 2)}`;
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-    const chat = model.startChat({
-      history: history.map(h => ({ role: h.role, parts: [{ text: h.content }] })),
+    const model = genAI.getGenerativeModel({
+     model: 'gemini-3.5-flash-lite',
       systemInstruction: systemPrompt
     });
 
-    const result = await chat.sendMessage(message);
-    res.json({ reply: result.response.text() });
+    const chat = model.startChat({
+      history: history.map(h => ({
+        role: h.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: h.content }]
+      }))
+    });
+
+    const result = await sendWithRetry(chat, message);
+    const reply = result.response.text();
+
+    res.json({ reply });
   } catch (err) {
-    console.error('AI error:', err);
-    res.status(500).json({ message: 'AI service error. Please try again.' });
+    console.error('AI error:', err.message);
+    res.status(500).json({ message: 'AI service error: ' + err.message });
   }
 });
 
