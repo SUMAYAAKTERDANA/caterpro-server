@@ -18,12 +18,11 @@ CaterPro is an online catering service management platform that connects custome
 - ⚡ Server-side price validation & booking calculation
 
 ## Tech Stack
-
- **Runtime:** Node.js
- **Framework:** Express.js
- **Database:** MongoDB + Mongoose
- **Authentication:** JWT + bcryptjs
- **Payment:** Stripe
- **AI:** Google Generative AI (Gemini)
- **Others:** cors, dotenv, cookie-parser, uuid
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Database:** MongoDB + Mongoose
+- **Authentication:** JWT + bcryptjs
+- **Payment:** Stripe
+- **AI:** Google Generative AI (Gemini)
+- **Others:** cors, dotenv, cookie-parser, uuid
 
