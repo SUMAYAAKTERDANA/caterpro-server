@@ -1,13 +1,16 @@
 # CaterPro – Catering Service Management Platform (Server)
 
 ## Project Purpose
+
 CaterPro is an online catering service management platform that connects customers with professional catering businesses. This is the **backend API** that handles authentication, catering packages, bookings, payments, AI assistance, and dashboard analytics.
 
 ## Live URL
+
 - **API Base URL:** https://caterpro-server.onrender.com
 - **Frontend URL:** https://caterpro-client.vercel.app
 
 ## Key Features
+
 - 🔐 JWT Authentication & Role-Based Authorization (Admin, Manager, Customer)
 - 📦 RESTful APIs for Packages, Categories, Bookings, Users
 - 💳 Stripe Payment Integration (Pay-after-service completion model)
@@ -18,6 +21,7 @@ CaterPro is an online catering service management platform that connects custome
 - ⚡ Server-side price validation & booking calculation
 
 ## Tech Stack
+
 - **Runtime:** Node.js
 - **Framework:** Express.js
 - **Database:** MongoDB + Mongoose
