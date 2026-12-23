@@ -11,7 +11,9 @@ router.post('/', verifyToken, authorize('customer'), async (req, res) => {
     const pkg = await Package.findById(packageId);
     if (!pkg) return res.status(404).json({ message: 'Package not found' });
     if (!pkg.isVisible) return res.status(400).json({ message: 'Package not available' });
-    if (guestCount < pkg.minGuests) return res.status(400).json({ message: `Minimum ${pkg.minGuests} guests required` });
+    if (!guestCount || Number(guestCount) < pkg.minGuests) {
+      return res.status(400).json({ message: `Minimum ${pkg.minGuests} guests required` });
+    }
 
     const totalAmount = pkg.pricePerPerson * Number(guestCount);
 
@@ -65,6 +67,9 @@ router.get('/all', verifyToken, authorize('admin'), async (req, res) => {
 
 router.get('/:id', verifyToken, async (req, res) => {
   try {
+    if (!req.params.id || req.params.id === 'undefined' || req.params.id === 'null') {
+      return res.status(400).json({ message: 'Invalid booking ID' });
+    }
     const booking = await Booking.findById(req.params.id)
       .populate('customer', 'name email phone')
       .populate('manager', 'name businessName businessImage')
