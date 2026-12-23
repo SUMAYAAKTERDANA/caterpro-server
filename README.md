@@ -6,8 +6,8 @@ CaterPro is an online catering service management platform that connects custome
 
 ## Live URL
 
-- **API Base URL:** https://caterpro-server.onrender.com
-- **Frontend URL:** https://caterpro-client.vercel.app
+- **API Base URL:** https://caterpro-server-nyqf.onrender.com
+- **Frontend URL:**https://caterpro-client-maqe.vercel.app
 
 ## Key Features
 
